@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BSc Bedrijfskunde — Curriculumoverzicht</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root {
+  --tiu-donkerblauw: #003366;
+  --tiu-lichtgoud:   #F1C685;
+  --tiu-donkergoud:  #946110;
+  --tiu-lichtgrijs:  #F2F2F0;
+  --tiu-lijn:        #DDDDD8;
+
+  --c-finance:    #003366;
+  --c-marketing:  #E05200;
+  --c-mgmt:       #005F73;
+  --c-hr:         #6E358B;
+  --c-operations: #946110;
+  --c-kwant:      #2E7D32;
+  --c-economie:   #0077B6;
+  --c-recht:      #5D4E6D;
+  --c-vaard:      #B45309;
+
+  --bg:   #ffffff; --fg:   #000000; --fg2:  #666666;
+  --lijn: #DDDDD8; --vlak: #F2F2F0; --font: "Lato", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0F1B2A; --vlak:#16263A; --lijn:#2A3B52;
+    --fg:#E8EDF3; --fg2:#A9B4C2; color-scheme:dark;
+    --c-finance:#5B9BD6; --c-marketing:#E05200; --c-mgmt:#2AB0C8;
+    --c-hr:#B87DE8; --c-operations:#D4961A; --c-kwant:#5DBF5D;
+    --c-economie:#2BAAE8; --c-recht:#9887B0; --c-vaard:#E08B2F;
+  }
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--font);}
+h2{font:700 20px/1.2 var(--font);color:var(--tiu-donkerblauw);margin-bottom:20px;}
+@media(prefers-color-scheme:dark){h2{color:var(--c-finance);}}
+.container{max-width:900px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));}
+section{padding:40px 0;}
+section:nth-of-type(even){background:var(--vlak);}
+.footnote{font-size:12px;color:var(--fg2);margin-top:10px;font-style:italic;}
+
+.tiu-band{background:var(--tiu-donkerblauw);color:#fff;padding:36px 0 32px;}
+.eyebrow{font:700 11px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--tiu-lichtgoud);margin-bottom:10px;}
+.tiu-band h1{font:700 clamp(22px,5vw,34px)/1.2 var(--font);letter-spacing:-.01em;}
+.prog-pills{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.pill{display:inline-flex;align-items:center;gap:7px;font:700 12px var(--font);padding:4px 12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;}
+.pill-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:20px;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fg2);}
+.legend-swatch{width:11px;height:11px;flex-shrink:0;}
+
+.tip{position:fixed;display:none;pointer-events:none;background:var(--tiu-donkerblauw);color:#fff;font:700 12px/1.6 var(--font);padding:7px 12px;z-index:100;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.tip em{font-weight:400;color:var(--tiu-lichtgoud);font-style:normal;}
+
+.bar-group{display:flex;flex-direction:column;gap:14px;}
+.bar-row{display:flex;align-items:center;gap:12px;}
+.bar-label{font:900 12px var(--font);width:50px;flex-shrink:0;color:var(--fg2);letter-spacing:.05em;}
+.bar-track{flex:1;height:38px;display:flex;gap:2px;min-width:0;background:var(--lijn);}
+.bar-seg{height:100%;display:flex;align-items:center;justify-content:center;font:700 10px/1 var(--font);color:#fff;cursor:default;min-width:0;overflow:hidden;white-space:nowrap;transition:filter .15s;}
+.bar-seg:hover{filter:brightness(1.15);}
+.bar-total{font:400 12px var(--font);color:var(--fg2);width:54px;flex-shrink:0;}
+
+.year-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--lijn);}
+.year-header{background:var(--tiu-donkerblauw);color:var(--tiu-lichtgoud);padding:8px 14px;font:700 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;text-align:center;}
+.year-cell{background:var(--bg);padding:14px 12px;min-height:130px;}
+.prog-label{font:700 11px/1 var(--font);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:7px;color:var(--fg2);}
+.prog-stripe{width:3px;height:13px;flex-shrink:0;}
+.sem-block{margin-bottom:8px;}
+.sem-label{font:700 10px/1 var(--font);color:var(--fg2);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase;}
+.courses-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.cpill{font:700 10px/1.4 var(--font);padding:2px 6px;color:#fff;cursor:default;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:filter .15s;grid-column:span 2;}
+.cpill:hover{filter:brightness(1.1);}
+.cpill.ec3{grid-column:span 1;}
+
+:root{
+  --t-schrift:#003366;--t-deeltoe:#946110;--t-gemengd:#2E7D32;--t-actief:#E05200;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --t-schrift:#5B9BD6;--t-deeltoe:#D4961A;--t-gemengd:#5DBF5D;--t-actief:#FF7033;
+}}
+:root[data-theme="dark"]{--t-schrift:#5B9BD6;--t-deeltoe:#D4961A;--t-gemengd:#5DBF5D;--t-actief:#FF7033;}
+
+details{padding:32px 0;}
+summary{cursor:pointer;font:700 13px var(--font);color:var(--fg2);user-select:none;}
+summary:hover{color:var(--fg);}
+.tbl-wrap{overflow-x:auto;margin-top:12px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;padding:7px 10px;background:var(--tiu-donkerblauw);color:#fff;font-weight:700;white-space:nowrap;}
+td{padding:6px 10px;border-bottom:1px solid var(--lijn);}
+
+.rooster-outer{display:flex;flex-direction:column;gap:20px;}
+.rooster-col-label{font:900 13px var(--font);letter-spacing:.08em;text-transform:uppercase;
+  color:#fff;background:var(--tiu-donkerblauw);padding:6px 12px;margin-bottom:2px;}
+.rooster-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.rooster-jaar{font:700 10px var(--font);color:var(--fg2);letter-spacing:.06em;text-transform:uppercase;padding:8px 0 3px;border-bottom:2px solid var(--lijn);margin-bottom:2px;}
+.rooster-row{display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--lijn);min-height:22px;}
+.rooster-naam{font:400 10px/1.3 var(--font);flex:0 0 140px;color:var(--fg);}
+.rooster-bars{display:flex;gap:2px;flex:1;height:12px;}
+.rbar{height:100%;display:flex;align-items:center;justify-content:center;font:700 8px var(--font);color:#fff;min-width:0;}
+.rooster-toets{display:flex;gap:2px;flex-shrink:0;}
+.rtag{font:700 8px var(--font);padding:1px 4px;color:#fff;}
+.rtag.exam{background:var(--tiu-donkerblauw);}
+.rtag.mid{background:var(--tiu-donkergoud);}
+@media(max-width:600px){.rooster-cols{grid-template-columns:1fr;}}
+
+.week-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.week-tbl{border-collapse:separate;border-spacing:2px;font:400 10px var(--font);}
+.week-tbl th{font:700 9px var(--font);color:var(--fg2);text-align:center;width:22px;padding:2px 0;white-space:nowrap;}
+.week-naam-th{text-align:left;min-width:160px;padding-right:10px!important;}
+.week-naam{font:400 10px/1.3 var(--font);white-space:nowrap;padding-right:10px!important;color:var(--fg);min-width:160px;}
+.week-cell{width:22px;height:18px;cursor:default;}
+.week-groep td{padding-top:10px;}
+.week-groep-label{font:700 10px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);padding-bottom:2px;}
+.week-vakantie{opacity:.35;}
+
+.week-tabs{display:flex;gap:2px;margin-bottom:14px;flex-wrap:wrap;}
+.week-tab{font:700 11px/1 var(--font);padding:6px 16px;background:var(--vlak);border:1px solid var(--lijn);cursor:pointer;color:var(--fg2);letter-spacing:.04em;}
+.week-tab.active{background:var(--tiu-donkerblauw);color:#fff;border-color:var(--tiu-donkerblauw);}
+.week-tab:hover:not(.active){background:var(--lijn);}
+
+.week6-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.week6-tbl{width:100%;border-collapse:separate;border-spacing:2px;margin-top:2px;}
+.week6-day-th{font:700 9px var(--font);color:var(--fg2);text-align:center;padding:3px 2px;}
+.week6-slot-th{font:400 8px var(--font);color:var(--fg2);white-space:nowrap;padding:2px 5px;width:48px;vertical-align:middle;}
+.week6-cell{width:60px;height:58px;vertical-align:top;border-radius:3px;background:var(--vlak);}
+.week6-block{height:100%;padding:4px 5px;border-radius:3px;color:#fff;cursor:default;box-sizing:border-box;}
+.week6-naam{font:700 8.5px/1.3 var(--font);}
+.week6-wv{font:400 7.5px var(--font);opacity:.8;margin-top:2px;}
+@media(max-width:700px){.week6-wrap{grid-template-columns:1fr;}}
+
+footer{background:var(--vlak);border-top:2px solid var(--tiu-donkerblauw);padding:20px 0;}
+footer p{font-size:12px;color:var(--fg2);}
+
+.ilo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:4px;}
+.ilo-card{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--vlak);border-left:4px solid;}
+.ilo-badge{font:900 20px/1 var(--font);flex-shrink:0;width:38px;text-align:center;padding-top:2px;}
+.ilo-label{font:700 12px/1 var(--font);margin-bottom:6px;letter-spacing:.02em;}
+.ilo-desc{font:400 11px/1.5 var(--font);color:var(--fg2);}
+.ilo-matrix-wrap{overflow-x:auto;margin-top:20px;}
+.ilo-matrix-wrap table{border-collapse:collapse;font-size:11px;white-space:nowrap;}
+.ilo-matrix-wrap th{padding:5px 7px;white-space:nowrap;}
+.ilo-matrix-wrap td{padding:4px 7px;border-bottom:1px solid var(--lijn);}
+.ilo-matrix-wrap td.ilo-mark{text-align:center;cursor:default;}
+@media(max-width:600px){.ilo-grid{grid-template-columns:1fr;}.year-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- wachtwoordscherm -->
+<div id="gate" style="position:fixed;inset:0;z-index:9999;background:var(--tiu-donkerblauw);display:flex;align-items:center;justify-content:center;font-family:var(--font);">
+  <div style="text-align:center;padding:40px 32px;max-width:360px;width:100%">
+    <div style="font:700 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--tiu-lichtgoud);margin-bottom:14px">TiSEM</div>
+    <h1 style="font:700 26px/1.2 var(--font);color:#fff;margin-bottom:8px">BSc Bedrijfskunde</h1>
+    <p style="font:400 13px/1.5 var(--font);color:rgba(255,255,255,.55);margin-bottom:32px">Werkdocument — beveiligd</p>
+    <input id="gate-pw" type="password" placeholder="Wachtwoord"
+      style="width:100%;padding:11px 14px;font:400 15px var(--font);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;outline:none;margin-bottom:10px;box-sizing:border-box;"
+      onkeydown="if(event.key==='Enter')checkGate()">
+    <button onclick="checkGate()"
+      style="width:100%;padding:11px;font:700 13px var(--font);letter-spacing:.05em;background:var(--tiu-lichtgoud);color:var(--tiu-donkerblauw);border:none;cursor:pointer;">
+      Toegang
+    </button>
+    <p id="gate-err" style="margin-top:10px;font:400 12px var(--font);color:#ff8a80;min-height:1em"></p>
+  </div>
+</div>
+<script>
+(function(){
+  const HASH='57b193356cadd601dfe2535baeda10bab23f161a0fa177bb4e9c458f917f1890';
+  if(sessionStorage.getItem('fefr_auth')==='1'){document.getElementById('gate').style.display='none';return;}
+  window.checkGate=function(){
+    const pw=document.getElementById('gate-pw').value;
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)).then(buf=>{
+      const hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      if(hex===HASH){sessionStorage.setItem('fefr_auth','1');document.getElementById('gate').style.display='none';}
+      else{document.getElementById('gate-err').textContent='Ongeldig wachtwoord. Probeer opnieuw.';document.getElementById('gate-pw').value='';document.getElementById('gate-pw').focus();}
+    });
+  };
+})();
+</script>
+
+<div class="tip" id="tip"></div>
+
+<header class="tiu-band">
+  <div class="container">
+    <div class="eyebrow">TiSEM · Curriculumanalyse</div>
+    <h1>BSc Bedrijfskunde — Curriculumoverzicht</h1>
+    <div class="prog-pills">
+      <span class="pill"><span class="pill-dot" style="background:var(--tiu-lichtgoud)"></span>Cohort 2026–2027 · Jaar 1 &amp; 2 · Semester 1</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>0 | Intended Learning Outcomes</h2>
+    <div class="ilo-grid" id="ilo-cards"></div>
+    <div class="ilo-matrix-wrap">
+      <table>
+        <thead><tr id="ilo-thead"></tr></thead>
+        <tbody id="ilo-tbody"></tbody>
+      </table>
+    </div>
+    <p class="footnote">Bron: PAC BSc Bedrijfskunde 2026–2027, tabel Curriculum Map. K=Knowledge, AK=Applying Knowledge, PS=Problem-Solving, LD=Learning &amp; Development, IS=Information Skills, CS=Communication, RI=Responsibility &amp; Independence.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>1 | Domeinverdeling</h2>
+    <div class="legend" id="legend1"></div>
+    <div class="bar-group" id="bars"></div>
+    <p class="footnote">Totaal 120 EC (jaar 1 &amp; 2). Domeinclassificatie op basis van vakleerdoelen (OSIRIS/PAC 2026–2027).</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>2 | Curriculum per jaar — cohort 2026–2027</h2>
+    <div class="legend" id="legend2"></div>
+    <div class="year-grid" id="year-grid">
+      <div class="year-header">Jaar 1</div>
+      <div class="year-header">Jaar 2</div>
+    </div>
+    <p class="footnote">Kleur = domein. 3 EC-vakken nemen de helft van een 6 EC-blok in. Hover voor details.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>3 | Toetsing</h2>
+    <div class="legend" id="legend3"></div>
+    <div class="bar-group" id="toets-bars" style="margin-bottom:28px"></div>
+    <div class="year-grid" id="toets-grid">
+      <div class="year-header">Jaar 1</div>
+      <div class="year-header">Jaar 2</div>
+    </div>
+    <p class="footnote">Categorisering op basis van dominante toetsvorm (PAC 2026–2027). Hover voor detail per vak.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>4 | Rooster semester 1 (jaar 1 &amp; 2)</h2>
+    <div class="legend" id="legend4"></div>
+    <div id="rooster-wrap"></div>
+    <p class="footnote">Hoorcolleges: unieke sessies. Werkcolleges: genormaliseerd per student (1 groep). Bron: TimeEdit W35–W2 2026/27. BdP1 heeft geen regulier rooster (zelfstudie/individuele opdracht).</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>5 | Weekactiviteiten semester 1</h2>
+    <div class="legend" id="legend5"></div>
+    <div class="week-scroll">
+      <table class="week-tbl" id="week-tbl"></table>
+    </div>
+    <p class="footnote">W42 = herfstvakantie. MiB en Strategisch Management starten pas in blok 2 (W43). Bron: TimeEdit 2026/27.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>6 | Voorbeeldweekrooster</h2>
+    <p class="footnote" style="margin-bottom:12px">Eén representatieve werkgroep per vak. Hoorcolleges zijn voor alle studenten gelijk. Blok 2-vakken (MiB, SM) starten W43 en zijn hier niet zichtbaar. Bron: TimeEdit 2026/27.</p>
+    <div class="week6-wrap" id="week6-wrap"></div>
+  </div>
+</section>
+
+<div>
+  <details>
+    <div class="container">
+      <summary>Toon alle vakken</summary>
+      <div class="tbl-wrap">
+        <table id="tbl">
+          <thead><tr><th>Code</th><th>Naam</th><th>EC</th><th>Jaar</th><th>Sem</th><th>Domein</th><th>Toetsvorm</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</div>
+
+<footer>
+  <div class="container">
+    <p>Geen officiële uitgave van Tilburg University. Werkdocument curriculumoverzicht BSc Bedrijfskunde, december 2026.</p>
+  </div>
+</footer>
+
+<script>
+const DOMAINS = ['finance','marketing','mgmt','hr','operations','kwant','economie','recht','vaard'];
+const D_LABEL = {
+  finance:'Finance & Accounting', marketing:'Marketing',
+  mgmt:'Management & Strategie', hr:'HR & Organisatiegedrag',
+  operations:'Operations & IT', kwant:'Kwantitatief & Data',
+  economie:'Economie', recht:'Recht & Filosofie', vaard:'Vaardigheden',
+};
+const dvar = d => `var(--c-${d})`;
+
+const courses = [
+  // Jaar 1 Najaar
+  {code:'324064',   naam:'Financial Accounting',            ec:6, jaar:1, sem:'N', dom:'finance',    toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'324074-B-3',naam:'Bedrijfskunde in de Praktijk 1', ec:3, jaar:1, sem:'N', dom:'vaard',      toets:'actief',   omschr:'Individuele opdracht (100%)'},
+  {code:'324075',   naam:'Gedrag in Organisaties',          ec:3, jaar:1, sem:'N', dom:'hr',         toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'325007',   naam:'Organisatie & Strategie',         ec:6, jaar:1, sem:'N', dom:'mgmt',       toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'328057',   naam:'Marketing in Bedrijf',            ec:6, jaar:1, sem:'N', dom:'marketing',  toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'350817',   naam:'Wiskunde',                        ec:6, jaar:1, sem:'N', dom:'kwant',      toets:'deeltoe',  omschr:'Tussentoets (30%) + Tentamen (70%)'},
+  // Jaar 1 Voorjaar
+  {code:'323078',   naam:'Investeren en Beleggen',          ec:6, jaar:1, sem:'V', dom:'finance',    toets:'gemengd',  omschr:'Groepsopdracht (25%) + Presentatie (15%) + Tentamen (60%)'},
+  {code:'324074-B-6',naam:'Economie voor Bedrijfskunde',    ec:6, jaar:1, sem:'V', dom:'economie',   toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'324076',   naam:'Human Resource Management',       ec:3, jaar:1, sem:'V', dom:'hr',         toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'324077',   naam:'Programmeren voor Bedrijfskunde', ec:3, jaar:1, sem:'V', dom:'kwant',      toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'325080',   naam:'Operations Management',           ec:6, jaar:1, sem:'V', dom:'operations', toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'350818',   naam:'Inleiding Data-Analyse',          ec:6, jaar:1, sem:'V', dom:'kwant',      toets:'deeltoe',  omschr:'Exam 1 (40%) + Exam 2 (60%)'},
+  // Jaar 2 Najaar
+  {code:'310173',   naam:'Competentie Kompas',              ec:3, jaar:2, sem:'N', dom:'vaard',      toets:'actief',   omschr:'Portfolio (5× pass/fail)'},
+  {code:'323624',   naam:'Data-Analyse',                    ec:6, jaar:2, sem:'N', dom:'kwant',      toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'324079',   naam:'Supply Chain Management',         ec:6, jaar:2, sem:'N', dom:'operations', toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'324078',   naam:'Strategisch Management',          ec:6, jaar:2, sem:'N', dom:'mgmt',       toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  {code:'360027',   naam:'Filosofie van Mens en Maatschappij',ec:6,jaar:2,sem:'N', dom:'recht',      toets:'gemengd',  omschr:'Individuele opdracht (60%) + Mondeling (40%)'},
+  {code:'324066',   naam:'Management Accounting',           ec:3, jaar:2, sem:'N', dom:'finance',    toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+  // Jaar 2 Voorjaar
+  {code:'300012',   naam:'Onderzoeksmethoden voor BK',      ec:6, jaar:2, sem:'V', dom:'kwant',      toets:'gemengd',  omschr:'Paper (30%) + Tentamen (70%)'},
+  {code:'323622',   naam:'Ondernemingsfinanciering',        ec:6, jaar:2, sem:'V', dom:'finance',    toets:'deeltoe',  omschr:'Tussentoets (30%) + Tentamen (70%)'},
+  {code:'323623',   naam:'Consument en Marketing',          ec:6, jaar:2, sem:'V', dom:'marketing',  toets:'deeltoe',  omschr:'Tussentoets (30%) + Tentamen (70%)'},
+  {code:'324072',   naam:'Bedrijfskunde in de Praktijk 2',  ec:3, jaar:2, sem:'V', dom:'vaard',      toets:'actief',   omschr:'Presentatie (40%) + Groepsopdracht (60%)'},
+  {code:'330093',   naam:'Management en Informatiesystemen',ec:6, jaar:2, sem:'V', dom:'operations', toets:'gemengd',  omschr:'Opdracht (40%) + Tentamen (60%)'},
+  {code:'381023',   naam:'Ondernemingsrecht',               ec:3, jaar:2, sem:'V', dom:'recht',      toets:'schrift',  omschr:'Schriftelijk tentamen (100%)'},
+];
+
+const TOETS_TYPES = ['schrift','deeltoe','gemengd','actief'];
+const TOETS_LABEL = {
+  schrift:'Schriftelijk tentamen', deeltoe:'Deeltoetsen (TT + T)',
+  gemengd:'Gemengd (meerdere vormen)', actief:'Actief / Portfolio',
+};
+const tvar = t => `var(--t-${t})`;
+
+const tip = document.getElementById('tip');
+function showTip(e, html){tip.innerHTML=html;tip.style.display='block';moveTip(e);}
+function moveTip(e){
+  tip.style.left=Math.min(e.clientX+14, window.innerWidth-tip.offsetWidth-8)+'px';
+  tip.style.top=Math.min(e.clientY-10, window.innerHeight-tip.offsetHeight-8)+'px';
+}
+function hideTip(){tip.style.display='none';}
+document.addEventListener('mousemove',e=>{if(tip.style.display==='block')moveTip(e);});
+
+function buildLegend(el, items, varFn){
+  el.innerHTML = items.map(k=>
+    `<span class="legend-item"><span class="legend-swatch" style="background:${varFn(k)}"></span>${D_LABEL[k]||k}</span>`
+  ).join('');
+}
+buildLegend(document.getElementById('legend1'), DOMAINS, dvar);
+buildLegend(document.getElementById('legend2'), DOMAINS, dvar);
+
+// ═══ 1 | Domeinverdeling ═══
+(function buildBars(){
+  const container = document.getElementById('bars');
+  const rows = [
+    {label:'BK', cs: courses},
+    {label:'Jaar 1', cs: courses.filter(c=>c.jaar===1)},
+    {label:'Jaar 2', cs: courses.filter(c=>c.jaar===2)},
+  ];
+  rows.forEach(({label, cs})=>{
+    const tots = {}; DOMAINS.forEach(d=>tots[d]=0);
+    cs.forEach(c=>{ if(c.dom) tots[c.dom]+=c.ec; });
+    const total = DOMAINS.reduce((s,d)=>s+tots[d],0);
+    const row = document.createElement('div'); row.className='bar-row';
+    const lbl = document.createElement('div'); lbl.className='bar-label'; lbl.textContent=label;
+    row.appendChild(lbl);
+    const track = document.createElement('div'); track.className='bar-track';
+    DOMAINS.filter(d=>tots[d]>0).forEach(d=>{
+      const pct=tots[d]/total*100;
+      const seg=document.createElement('div'); seg.className='bar-seg';
+      seg.style.cssText=`width:${pct}%;background:${dvar(d)}`;
+      seg.textContent=pct>=8?String(tots[d]):'';
+      const list=cs.filter(c=>c.dom===d).map(c=>`<em>${c.naam} (${c.ec} EC)</em>`).join('<br>');
+      seg.onmouseenter=e=>showTip(e,`<b style="color:var(--tiu-lichtgoud)">${D_LABEL[d]}</b><br>${tots[d]} EC · ${pct.toFixed(0)}%<br>${list}`);
+      seg.onmouseleave=hideTip;
+      track.appendChild(seg);
+    });
+    row.appendChild(track);
+    const tot=document.createElement('div'); tot.className='bar-total'; tot.textContent=`${total} EC`;
+    row.appendChild(tot);
+    container.appendChild(row);
+  });
+})();
+
+// ═══ 2 | Jaargrid ═══
+(function buildYearGrid(){
+  const grid = document.getElementById('year-grid');
+  const semRows = [
+    {label:'Najaar',   primary:new Set(['N']),  secondary:new Set()},
+    {label:'Voorjaar', primary:new Set(['V']),  secondary:new Set()},
+  ];
+  for(let jaar=1; jaar<=2; jaar++){
+    const cell=document.createElement('div'); cell.className='year-cell';
+    const lbl=document.createElement('div'); lbl.className='prog-label';
+    lbl.innerHTML=`<span class="prog-stripe" style="background:var(--tiu-donkerblauw)"></span>BK · Jaar ${jaar}`;
+    cell.appendChild(lbl);
+    const inYear=courses.filter(c=>c.jaar===jaar);
+    for(const row of semRows){
+      const primary=inYear.filter(c=>row.primary.has(c.sem));
+      if(!primary.length) continue;
+      const sb=document.createElement('div'); sb.className='sem-block';
+      sb.innerHTML=`<div class="sem-label">${row.label}</div>`;
+      const wrap=document.createElement('div'); wrap.className='courses-wrap';
+      [...primary].sort((a,b)=>b.ec-a.ec).forEach(c=>{
+        const p=document.createElement('span');
+        p.className='cpill'+(c.ec<=3?' ec3':'');
+        p.style.background=dvar(c.dom);
+        p.textContent=c.naam.length>22?c.naam.slice(0,21)+'…':c.naam;
+        p.onmouseenter=e=>showTip(e,`<b style="color:var(--tiu-lichtgoud)">${c.naam}</b><br>${c.ec} EC · ${D_LABEL[c.dom]}<br><em>${c.omschr}</em>`);
+        p.onmouseleave=hideTip;
+        wrap.appendChild(p);
+      });
+      sb.appendChild(wrap); cell.appendChild(sb);
+    }
+    grid.appendChild(cell);
+  }
+})();
+
+// ═══ 3 | Toetsing ═══
+(function buildToetsAnalysis(){
+  document.getElementById('legend3').innerHTML = TOETS_TYPES.map(t=>
+    `<span class="legend-item"><span class="legend-swatch" style="background:${tvar(t)}"></span>${TOETS_LABEL[t]}</span>`
+  ).join('');
+
+  const rows=[
+    {label:'BK', cs:courses},
+    {label:'Jaar 1', cs:courses.filter(c=>c.jaar===1)},
+    {label:'Jaar 2', cs:courses.filter(c=>c.jaar===2)},
+  ];
+  document.getElementById('toets-bars').innerHTML = rows.map(({label,cs})=>{
+    const tots={}; TOETS_TYPES.forEach(t=>tots[t]=0);
+    cs.forEach(c=>{ if(c.toets) tots[c.toets]+=c.ec; });
+    const total=TOETS_TYPES.reduce((s,t)=>s+tots[t],0);
+    const segs=TOETS_TYPES.filter(t=>tots[t]>0).map(t=>{
+      const pct=tots[t]/total*100;
+      return `<div class="bar-seg" style="width:${pct}%;background:${tvar(t)}"
+        onmouseenter="showTip(event,'${TOETS_LABEL[t]}<br><em>${tots[t]} EC &middot; ${pct.toFixed(0)}%</em>')"
+        onmouseleave="hideTip()">${pct>=8?tots[t]:''}</div>`;
+    }).join('');
+    return `<div class="bar-row"><div class="bar-label">${label}</div><div class="bar-track">${segs}</div><div class="bar-total">${total} EC</div></div>`;
+  }).join('');
+
+  const grid=document.getElementById('toets-grid');
+  const semRows=[
+    {label:'Najaar',   primary:new Set(['N'])},
+    {label:'Voorjaar', primary:new Set(['V'])},
+  ];
+  for(let jaar=1;jaar<=2;jaar++){
+    const cell=document.createElement('div'); cell.className='year-cell';
+    const lbl=document.createElement('div'); lbl.className='prog-label';
+    lbl.innerHTML=`<span class="prog-stripe" style="background:var(--tiu-donkerblauw)"></span>BK · Jaar ${jaar}`;
+    cell.appendChild(lbl);
+    const inYear=courses.filter(c=>c.jaar===jaar);
+    for(const row of semRows){
+      const primary=inYear.filter(c=>row.primary.has(c.sem));
+      if(!primary.length) continue;
+      const sb=document.createElement('div'); sb.className='sem-block';
+      sb.innerHTML=`<div class="sem-label">${row.label}</div>`;
+      const wrap=document.createElement('div'); wrap.className='courses-wrap';
+      [...primary].sort((a,b)=>b.ec-a.ec).forEach(c=>{
+        const p=document.createElement('span');
+        p.className='cpill'+(c.ec<=3?' ec3':'');
+        p.style.background=tvar(c.toets);
+        p.textContent=c.naam.length>22?c.naam.slice(0,21)+'…':c.naam;
+        p.onmouseenter=e=>showTip(e,`<b style="color:var(--tiu-lichtgoud)">${c.naam}</b><br>${c.omschr}`);
+        p.onmouseleave=hideTip;
+        wrap.appendChild(p);
+      });
+      sb.appendChild(wrap); cell.appendChild(sb);
+    }
+    grid.appendChild(cell);
+  }
+})();
+
+// ═══ 4 | Rooster ═══
+const rooster = [
+  {j:1, n:'Financial Accounting',        hc:19, wc:5,  pr:0, ex:1, mt:0},
+  {j:1, n:'Gedrag in Organisaties',       hc:7,  wc:3,  pr:0, ex:1, mt:0},
+  {j:1, n:'Organisatie & Strategie',      hc:10, wc:3,  pr:0, ex:1, mt:0},
+  {j:1, n:'Marketing in Bedrijf',         hc:12, wc:6,  pr:0, ex:1, mt:0},
+  {j:1, n:'Wiskunde',                     hc:20, wc:8,  pr:0, ex:1, mt:1},
+  {j:2, n:'Competentie Kompas',           hc:1,  wc:0,  pr:0, ex:0, mt:0, note:'portfolio'},
+  {j:2, n:'Data-Analyse',                 hc:18, wc:5,  pr:0, ex:1, mt:0},
+  {j:2, n:'Supply Chain Management',      hc:10, wc:4,  pr:0, ex:1, mt:0},
+  {j:2, n:'Strategisch Management',       hc:10, wc:4,  pr:0, ex:1, mt:0},
+  {j:2, n:'Filosofie M&M',               hc:13, wc:0,  pr:3, ex:0, mt:0, note:'mondeling'},
+  {j:2, n:'Management Accounting',        hc:21, wc:4,  pr:0, ex:1, mt:0},
+];
+
+(function buildRooster(){
+  const MAX=22;
+  const C_HC='var(--tiu-donkerblauw)', C_WC='#008ec6', C_PR='var(--c-kwant)';
+  document.getElementById('legend4').innerHTML=
+    `<span class="legend-item"><span class="legend-swatch" style="background:var(--tiu-donkerblauw)"></span>Hoorcollege</span>
+     <span class="legend-item"><span class="legend-swatch" style="background:#008ec6"></span>Werkcollege /student</span>
+     <span class="legend-item"><span class="legend-swatch" style="background:var(--c-kwant)"></span>Practicum /student</span>
+     <span class="legend-item"><span class="rtag exam" style="font-size:9px">E</span>&nbsp;= eindtentamen</span>
+     <span class="legend-item"><span class="rtag mid" style="font-size:9px">M</span>&nbsp;= tussentoets</span>`;
+
+  function makeRow(r){
+    const pct=v=>Math.min(v/MAX*100,100);
+    const bar=(v,c,lbl)=>v>0?`<div class="rbar" style="width:${pct(v)}%;background:${c}"
+        onmouseenter="showTip(event,'${lbl}: ${v}')" onmouseleave="hideTip()">${v>1?v:''}</div>`:'';
+    const bars=bar(r.hc,C_HC,'Hoorcollege')+bar(r.wc,C_WC,'Werkcollege/student')+bar(r.pr,C_PR,'Practicum/student');
+    const tags=(r.ex?'<span class="rtag exam">E</span>':'')+(r.mt?'<span class="rtag mid">M</span>':'')+(r.note?`<span class="rtag" style="background:var(--fg2)">${r.note}</span>`:'');
+    return `<div class="rooster-row">
+      <div class="rooster-naam">${r.n}</div>
+      <div class="rooster-bars">${bars||'<div style="font:400 9px var(--font);color:var(--fg2);line-height:12px">zie toetsing</div>'}</div>
+      <div class="rooster-toets">${tags}</div>
+    </div>`;
+  }
+  function makeTotals(rows){
+    const totalHC=rows.reduce((s,r)=>s+(r.hc||0),0);
+    const totalWC=rows.reduce((s,r)=>s+(r.wc||0)+(r.pr||0),0);
+    return `<div class="rooster-row" style="border-top:2px solid var(--lijn);margin-top:3px;padding-top:5px">
+      <div class="rooster-naam" style="font:700 9px var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--fg2)">Totaal</div>
+      <div class="rooster-bars" style="font:700 10px var(--font);color:var(--fg2);line-height:12px;align-items:center">
+        <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:7px;height:7px;background:var(--tiu-donkerblauw);display:inline-block"></span>${totalHC} HC</span>
+        &nbsp;·&nbsp;
+        <span style="display:inline-flex;align-items:center;gap:3px"><span style="width:7px;height:7px;background:#008ec6;display:inline-block"></span>${totalWC} WC</span>
+      </div>
+      <div class="rooster-toets"></div>
+    </div>`;
+  }
+  const j1=rooster.filter(r=>r.j===1), j2=rooster.filter(r=>r.j===2);
+  document.getElementById('rooster-wrap').innerHTML=`
+    <div class="rooster-cols">
+      <div>
+        <div class="rooster-jaar">Jaar 1 — Najaar</div>
+        ${j1.map(makeRow).join('')}${makeTotals(j1)}
+      </div>
+      <div>
+        <div class="rooster-jaar">Jaar 2 — Najaar</div>
+        ${j2.map(makeRow).join('')}${makeTotals(j2)}
+      </div>
+    </div>`;
+})();
+
+// ═══ 5 | Weekheatmap ═══
+const WEEK_NRS=['35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','1','2'];
+const WEEK_VAK=7;
+const WEEK_COL={
+  'B':'var(--tiu-donkerblauw)','H':'var(--c-mgmt)','W':'var(--c-economie)',
+  'E':'var(--t-actief)','M':'var(--tiu-donkergoud)','P':'var(--c-kwant)',
+  'R':'#C8963B','·':'var(--vlak)',
+};
+const WEEK_TIP={
+  'B':'Hoorcollege + Werkcollege','H':'Hoorcollege','W':'Werkcollege',
+  'E':'Eindtentamen','M':'Tussentoets','P':'Practicum','R':'Hertentamen','·':'—',
+};
+const weekrooster=[
+  {g:'BK — Jaar 1', naam:'Financial Accounting',         acts:'HHBHBHH··HBBBHH····'},
+  {g:'BK — Jaar 1', naam:'Gedrag in Organisaties',        acts:'HBHBHBH············'},
+  {g:'BK — Jaar 1', naam:'Organisatie & Strategie',       acts:'HHBHBBB············'},
+  {g:'BK — Jaar 1', naam:'Marketing in Bedrijf',          acts:'········HBBBBBB····'},
+  {g:'BK — Jaar 1', naam:'Wiskunde',                      acts:'HBHBHBBMHBHBHBB····'},
+  {g:'BK — Jaar 2', naam:'Competentie Kompas',            acts:'H··················'},
+  {g:'BK — Jaar 2', naam:'Data-Analyse',                  acts:'HHWHHWH·HWHWHWH····'},
+  {g:'BK — Jaar 2', naam:'Supply Chain Management',       acts:'HBHBHBB············'},
+  {g:'BK — Jaar 2', naam:'Strategisch Management',        acts:'········HBHBHBB····'},
+  {g:'BK — Jaar 2', naam:'Filosofie M&M',                acts:'HHHHHHH·HBHBHH·····'},
+  {g:'BK — Jaar 2', naam:'Management Accounting',         acts:'HHHHBHB·HHBBBBB····'},
+];
+
+(function buildWeekHeatmap(){
+  document.getElementById('legend5').innerHTML=
+    `<span class="legend-item"><span class="legend-swatch" style="background:linear-gradient(to right,${WEEK_COL['H']} calc(50% - 1px),white calc(50% - 1px),white calc(50% + 1px),${WEEK_COL['W']} calc(50% + 1px))"></span>HC + WC</span>`+
+    ['H','W','E','R','M','P'].map(k=>
+      `<span class="legend-item"><span class="legend-swatch" style="background:${WEEK_COL[k]}"></span>${WEEK_TIP[k]}</span>`
+    ).join('');
+  const tbl=document.getElementById('week-tbl');
+  const thead=tbl.createTHead(); const hr=thead.insertRow();
+  const th0=document.createElement('th'); th0.className='week-naam-th'; hr.appendChild(th0);
+  WEEK_NRS.forEach((w,i)=>{
+    const th=document.createElement('th'); th.textContent=w;
+    if(i===WEEK_VAK) th.className='week-vakantie';
+    hr.appendChild(th);
+  });
+  const tbody=tbl.createTBody(); let curGroup=null;
+  weekrooster.forEach(r=>{
+    if(r.g!==curGroup){
+      curGroup=r.g;
+      const gr=tbody.insertRow(); gr.className='week-groep';
+      const td=document.createElement('td'); td.colSpan=WEEK_NRS.length+1; td.className='week-groep-label'; td.textContent=r.g;
+      gr.appendChild(td);
+    }
+    const row=tbody.insertRow();
+    const nameTd=document.createElement('td'); nameTd.className='week-naam'; nameTd.textContent=r.naam; row.appendChild(nameTd);
+    [...r.acts].forEach((ch,i)=>{
+      const td=document.createElement('td');
+      td.className='week-cell'+(i===WEEK_VAK?' week-vakantie':'');
+      if(ch==='B'){td.style.background=`linear-gradient(to right,${WEEK_COL['H']} calc(50% - 1px),white calc(50% - 1px),white calc(50% + 1px),${WEEK_COL['W']} calc(50% + 1px))`;}
+      else{td.style.background=WEEK_COL[ch]||'var(--vlak)';}
+      td.onmouseenter=e=>showTip(e,`W${WEEK_NRS[i]}: ${WEEK_TIP[ch]||'—'}<br><em>${r.naam}</em>`);
+      td.onmouseleave=hideTip;
+      row.appendChild(td);
+    });
+  });
+})();
+
+// ═══ 6 | Voorbeeldweekrooster ═══
+const WEEK6_DAYS=['Ma','Di','Wo','Do','Vr'];
+const WEEK6_SLOTS=['08:45','10:45','12:45','14:45','16:45'];
+const COURSE_CLR={
+  'FA':'#1565C0','GiO':'#6E358B','O&S':'#005F73','Wisk':'#D84315',
+  'MA':'#0D47A1','DA':'#00838F','SCM':'#795548','FMM':'#4A148C',
+};
+const COURSE_FULL={
+  'FA':'Financial Accounting','GiO':'Gedrag in Organisaties',
+  'O&S':'Organisatie & Strategie','Wisk':'Wiskunde',
+  'MA':'Management Accounting','DA':'Data-Analyse',
+  'SCM':'Supply Chain Management','FMM':'Filosofie van Mens en Maatschappij',
+};
+const allWeeks={
+  W35:[
+    {label:'BK — Jaar 1',items:[
+      {d:1,s:1,naam:'GiO',wv:'HC'},{d:1,s:3,naam:'FA',wv:'HC'},
+      {d:2,s:2,naam:'Wisk',wv:'HC'},{d:2,s:3,naam:'O&S',wv:'HC'},
+      {d:4,s:1,naam:'O&S',wv:'HC'},{d:4,s:2,naam:'Wisk',wv:'HC'},
+    ]},
+    {label:'BK — Jaar 2',items:[
+      {d:0,s:0,naam:'MA',wv:'HC'},{d:0,s:1,naam:'DA',wv:'HC'},
+      {d:1,s:2,naam:'SCM',wv:'HC'},{d:1,s:3,naam:'FMM',wv:'HC'},
+      {d:2,s:2,naam:'DA',wv:'HC'},{d:3,s:2,naam:'SCM',wv:'HC'},
+    ]},
+  ],
+  W36:[
+    {label:'BK — Jaar 1',items:[
+      {d:0,s:2,naam:'Wisk',wv:'HC'},{d:0,s:4,naam:'O&S',wv:'HC'},
+      {d:1,s:3,naam:'FA',wv:'HC'},{d:1,s:4,naam:'GiO',wv:'HC'},
+      {d:2,s:1,naam:'O&S',wv:'HC'},
+      {d:3,s:0,naam:'GiO',wv:'WC'},{d:3,s:1,naam:'Wisk',wv:'WC'},{d:3,s:3,naam:'FA',wv:'HC'},
+    ]},
+    {label:'BK — Jaar 2',items:[
+      {d:0,s:0,naam:'MA',wv:'HC'},{d:0,s:1,naam:'DA',wv:'HC'},
+      {d:1,s:0,naam:'FMM',wv:'PR'},{d:1,s:2,naam:'SCM',wv:'HC'},
+      {d:2,s:2,naam:'DA',wv:'HC'},{d:2,s:3,naam:'FMM',wv:'HC'},
+      {d:3,s:2,naam:'MA',wv:'HC'},{d:3,s:3,naam:'SCM',wv:'WC'},
+    ]},
+  ],
+  W37:[
+    {label:'BK — Jaar 1',items:[
+      {d:0,s:0,naam:'O&S',wv:'HC'},{d:0,s:2,naam:'GiO',wv:'HC'},
+      {d:1,s:1,naam:'Wisk',wv:'HC'},{d:1,s:3,naam:'FA',wv:'HC'},
+      {d:3,s:0,naam:'Wisk',wv:'HC'},{d:3,s:1,naam:'FA',wv:'WC'},{d:3,s:2,naam:'O&S',wv:'WC'},
+    ]},
+    {label:'BK — Jaar 2',items:[
+      {d:0,s:0,naam:'MA',wv:'HC'},{d:0,s:1,naam:'FMM',wv:'PR'},
+      {d:1,s:2,naam:'SCM',wv:'HC'},
+      {d:2,s:2,naam:'DA',wv:'WC'},{d:2,s:3,naam:'FMM',wv:'HC'},
+      {d:3,s:2,naam:'SCM',wv:'HC'},
+    ]},
+  ],
+  W38:[
+    {label:'BK — Jaar 1',items:[
+      {d:0,s:2,naam:'Wisk',wv:'HC'},{d:0,s:4,naam:'O&S',wv:'HC'},
+      {d:1,s:2,naam:'GiO',wv:'HC'},{d:1,s:3,naam:'FA',wv:'HC'},
+      {d:3,s:1,naam:'Wisk',wv:'WC'},{d:3,s:2,naam:'GiO',wv:'WC'},{d:3,s:3,naam:'FA',wv:'HC'},
+      {d:4,s:1,naam:'O&S',wv:'HC'},
+    ]},
+    {label:'BK — Jaar 2',items:[
+      {d:0,s:0,naam:'MA',wv:'HC'},{d:0,s:1,naam:'DA',wv:'HC'},
+      {d:1,s:0,naam:'FMM',wv:'PR'},{d:1,s:2,naam:'SCM',wv:'WC'},
+      {d:2,s:2,naam:'DA',wv:'HC'},{d:2,s:3,naam:'FMM',wv:'HC'},
+      {d:3,s:2,naam:'SCM',wv:'HC'},{d:4,s:2,naam:'MA',wv:'HC'},
+    ]},
+  ],
+};
+
+(function buildWeek6(){
+  const wrap=document.getElementById('week6-wrap');
+  const weeks=['W35','W36','W37','W38'];
+  let activeWeek='W35';
+  const tabBar=document.createElement('div'); tabBar.className='week-tabs';
+  weeks.forEach(w=>{
+    const btn=document.createElement('button');
+    btn.className='week-tab'+(w===activeWeek?' active':'');
+    btn.textContent='Week '+w.slice(1);
+    btn.onclick=()=>{
+      tabBar.querySelectorAll('.week-tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active'); activeWeek=w; renderPanels();
+    };
+    tabBar.appendChild(btn);
+  });
+  wrap.parentElement.insertBefore(tabBar,wrap);
+
+  function renderPanels(){
+    wrap.innerHTML='';
+    (allWeeks[activeWeek]||[]).forEach(panel=>{
+      const div=document.createElement('div'); div.className='week6-panel';
+      const hdr=document.createElement('div'); hdr.className='year-header';
+      hdr.textContent='Week '+activeWeek.slice(1)+' · '+panel.label;
+      div.appendChild(hdr);
+      const lookup={};
+      panel.items.forEach(it=>{ lookup[`${it.d},${it.s}`]=it; });
+      const tbl=document.createElement('table'); tbl.className='week6-tbl';
+      const thead=tbl.createTHead(); const hr=thead.insertRow();
+      const th0=document.createElement('th'); th0.className='week6-slot-th'; hr.appendChild(th0);
+      WEEK6_DAYS.forEach(d=>{const th=document.createElement('th');th.className='week6-day-th';th.textContent=d;hr.appendChild(th);});
+      const tbody=tbl.createTBody();
+      WEEK6_SLOTS.forEach((slot,si)=>{
+        const row=tbody.insertRow();
+        const td0=document.createElement('td'); td0.className='week6-slot-th'; td0.textContent=slot; row.appendChild(td0);
+        for(let di=0;di<5;di++){
+          const td=row.insertCell(); td.className='week6-cell';
+          const it=lookup[`${di},${si}`];
+          if(it){
+            const clr=COURSE_CLR[it.naam]||'#555';
+            const block=document.createElement('div'); block.className='week6-block';
+            block.style.background=clr;
+            if(it.wv==='WC') block.style.filter='brightness(1.3)';
+            if(it.wv==='PR'){block.style.filter='brightness(0.8)';block.style.outline='2px dashed rgba(255,255,255,.5)';block.style.outlineOffset='-2px';}
+            const full=COURSE_FULL[it.naam]||it.naam;
+            block.innerHTML=`<div class="week6-naam">${it.naam}</div><div class="week6-wv">${it.wv}</div>`;
+            block.onmouseenter=e=>showTip(e,`<b style="color:var(--tiu-lichtgoud)">${full}</b><br>${it.wv}`);
+            block.onmouseleave=hideTip;
+            td.appendChild(block);
+          }
+        }
+      });
+      div.appendChild(tbl); wrap.appendChild(div);
+    });
+  }
+  renderPanels();
+})();
+
+// ═══ 0 | ILOs ═══
+const ILO_DEFS = [
+  {code:'K',  label:'Knowledge', color:'#003366',
+   desc:'Demonstrate cohesive insight by organizing and integrating disciplinary knowledge (finance, accounting, marketing, strategy, SCM, IT, HR, organizational behavior), research methods, real-world context, corporate law, economics, ethics and philosophy.'},
+  {code:'AK', label:'Applying knowledge', color:'#005F73',
+   desc:'Construct well-reasoned arguments and apply knowledge with established methodologies to analyze and contribute meaningfully to the resolution of real-world business challenges, while complying with scholarly and ethical standards.'},
+  {code:'PS', label:'Problem-solving', color:'#2E7D32',
+   desc:'In unfamiliar and dynamic environments, identify and analyze complex and unpredictable problems, and solve them without a predefined plan by developing tactical and strategic approaches and effectively selecting and using relevant data.'},
+  {code:'LD', label:'Learning & development', color:'#B45309',
+   desc:"Pursue personal development to enhance professional competencies through guided reflection and institutional support, critically evaluating one's own qualities and interests and translating these insights into well-considered academic or professional choices."},
+  {code:'IS', label:'Information skills', color:'#946110',
+   desc:'Synthesize quantitative and qualitative information from a focused range of (non-)academic sources in a scientifically responsible, ethical, and legal manner and effectively deliver the synthesized results through diverse presentation modes.'},
+  {code:'CS', label:'Communication', color:'#E05200',
+   desc:"Communicate effectively in Dutch with both specialists and non-specialists, using appropriate academic, managerial, or professional conventions. Adapt communication strategies to engage diverse audiences across cultures with clarity and cultural sensitivity."},
+  {code:'RI', label:'Responsibility & independence', color:'#5D4E6D',
+   desc:"Take responsibility for oneself, close others, and broader society by making informed decisions and planning and executing projects, independently or collaboratively, in dynamic and international environments, while upholding societal and scientific obligations."},
+];
+const ILO_COLORS = {K:'#003366',AK:'#005F73',PS:'#2E7D32',LD:'#B45309',IS:'#946110',CS:'#E05200',RI:'#5D4E6D'};
+const ILO_MAP = {
+  'Financial Accounting':              ['K','AK','IS'],
+  'Bedrijfskunde in de Praktijk 1':    ['K','LD','CS','RI'],
+  'Gedrag in Organisaties':            ['K','AK','PS','CS'],
+  'Organisatie & Strategie':           ['K','AK','PS','CS'],
+  'Marketing in Bedrijf':              ['K','AK','IS','RI'],
+  'Wiskunde':                          ['K','AK'],
+  'Investeren en Beleggen':            ['K','AK','PS','IS'],
+  'Economie voor Bedrijfskunde':       ['K','AK','PS','RI'],
+  'Human Resource Management':         ['K','AK','PS','IS','CS'],
+  'Programmeren voor Bedrijfskunde':   ['K','AK','IS'],
+  'Operations Management':             ['K','AK','PS','LD','CS','RI'],
+  'Inleiding Data-Analyse':            ['K','AK','IS'],
+  'Competentie Kompas':                ['LD','IS','CS','RI'],
+  'Data-Analyse':                      ['K','AK','IS'],
+  'Supply Chain Management':           ['K','AK','PS'],
+  'Strategisch Management':            ['K','AK','PS','IS'],
+  'Filosofie van Mens en Maatschappij':['K','CS','RI'],
+  'Management Accounting':             ['K','AK','PS','IS'],
+  'Onderzoeksmethoden voor BK':        ['K','AK','PS','CS'],
+  'Ondernemingsfinanciering':          ['K','AK','PS'],
+  'Consument en Marketing':            ['K','AK','PS','IS'],
+  'Bedrijfskunde in de Praktijk 2':    ['K','AK','CS','RI'],
+  'Management en Informatiesystemen':  ['K','AK','IS','CS'],
+  'Ondernemingsrecht':                 ['K','AK','PS'],
+};
+
+(function buildILOs(){
+  const ILO_CODES = ILO_DEFS.map(d=>d.code);
+
+  // Cards
+  const grid = document.getElementById('ilo-cards');
+  ILO_DEFS.forEach(ilo=>{
+    const card=document.createElement('div'); card.className='ilo-card'; card.style.borderColor=ilo.color;
+    card.innerHTML=`<div class="ilo-badge" style="color:${ilo.color}">${ilo.code}</div>
+      <div><div class="ilo-label">${ilo.label}</div><div class="ilo-desc">${ilo.desc}</div></div>`;
+    grid.appendChild(card);
+  });
+
+  // Matrix header
+  const thead=document.getElementById('ilo-thead');
+  const th0=document.createElement('th'); th0.textContent='Vak'; th0.style.cssText='text-align:left;min-width:195px;'; thead.appendChild(th0);
+  ILO_DEFS.forEach(ilo=>{
+    const th=document.createElement('th'); th.textContent=ilo.code;
+    th.style.cssText=`background:${ilo.color};color:#fff;text-align:center;width:34px;font-size:10px;`;
+    th.title=ilo.label; thead.appendChild(th);
+  });
+
+  // Matrix rows
+  const tbody=document.getElementById('ilo-tbody');
+  let lastJaar=null;
+  courses.forEach(c=>{
+    if(c.jaar!==lastJaar){
+      lastJaar=c.jaar;
+      const tr=document.createElement('tr');
+      const td=document.createElement('td'); td.colSpan=ILO_CODES.length+1;
+      td.style.cssText='font:700 10px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);padding:10px 7px 3px;';
+      td.textContent=`Jaar ${c.jaar} — ${c.sem==='N'?'Najaar':'Voorjaar'}`;
+      tr.appendChild(td); tbody.appendChild(tr);
+    } else if(courses[courses.indexOf(c)-1]?.sem !== c.sem){
+      const tr=document.createElement('tr');
+      const td=document.createElement('td'); td.colSpan=ILO_CODES.length+1;
+      td.style.cssText='font:700 10px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);padding:10px 7px 3px;';
+      td.textContent=`Jaar ${c.jaar} — ${c.sem==='N'?'Najaar':'Voorjaar'}`;
+      tr.appendChild(td); tbody.appendChild(tr);
+    }
+    const ilos=ILO_MAP[c.naam]||[];
+    const tr=document.createElement('tr');
+    const td0=document.createElement('td');
+    td0.textContent=c.naam.length>34?c.naam.slice(0,33)+'…':c.naam;
+    tr.appendChild(td0);
+    ILO_CODES.forEach(code=>{
+      const td=document.createElement('td'); td.className='ilo-mark';
+      if(ilos.includes(code)){
+        td.innerHTML=`<span style="color:${ILO_COLORS[code]};font-size:13px;line-height:1">■</span>`;
+        td.onmouseenter=e=>showTip(e,`<b style="color:var(--tiu-lichtgoud)">${c.naam}</b><br>${code}: ${ILO_DEFS.find(d=>d.code===code).label}`);
+        td.onmouseleave=hideTip;
+      }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+})();
+
+// ═══ Tabel ═══
+(function buildTable(){
+  const tbody=document.querySelector('#tbl tbody');
+  courses.forEach(c=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-size:11px;color:var(--fg2);white-space:nowrap">${c.code}</td>
+      <td>${c.naam}</td><td>${c.ec}</td><td>${c.jaar}</td><td>${c.sem}</td>
+      <td><span style="display:inline-flex;align-items:center;gap:5px">
+        <span style="width:8px;height:8px;background:${dvar(c.dom)};flex-shrink:0;display:inline-block"></span>${D_LABEL[c.dom]}</span></td>
+      <td style="font-size:11px;color:var(--fg2)">${c.omschr}</td>`;
+    tbody.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>
